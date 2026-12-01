@@ -14,7 +14,7 @@ Este documento registra a evolução incremental do projeto **DataBridge**, gara
 
 ---
 
-## Sprint 1 — Estrutura Base, Dados Fictícios & Extração (ETL - Parte 1) *(Concluída)*
+## Sprint 1 — Estrutura Base, Dados Fictícios & Extração (ETL - Parte 1) *(Concluída — `6e5f3ee`)*
 - **Objetivo:** Montar a estrutura de pastas do backend Python, configurar ambiente isolado, criar gerador de CSV fictício realista (com erros propositais controlados) e integrar a API externa de municípios (IBGE).
 - **Entregáveis:**
   - Configuração Python (`pyproject.toml`, `requirements.txt`, `.env.example`) e módulo central `src/databridge/config.py`.
@@ -30,15 +30,17 @@ Este documento registra a evolução incremental do projeto **DataBridge**, gara
 
 ---
 
-## Sprint 2 — Tratamento, Validação & Qualidade de Dados (ETL - Parte 2)
+## Sprint 2 — Tratamento, Validação & Qualidade de Dados (ETL - Parte 2) *(Concluída)*
 - **Objetivo:** Implementar o núcleo de saneamento e auditoria de qualidade de dados.
 - **Entregáveis:**
-  - Padronização de textos, datas, códigos e formatos.
-  - Detecção e contabilização de duplicidades.
-  - Motor de validação de regras obrigatórias e inconsistências, gerando relatório estruturado por linha/campo.
-  - Logs estruturados de execução.
+  - Padronização de textos, datas (`YYYY-MM-DD`), códigos, valores monetários e formatos em `src/databridge/etl/transformer.py`.
+  - Motor de validação de regras obrigatórias, detecção de duplicidades e indicadores de qualidade em `src/databridge/etl/validator.py`.
+  - Logs estruturados em JSON por execução (`run_id`) em `src/databridge/logging_config.py`.
+  - Orquestrador ETL completo em `src/databridge/etl/pipeline.py` e atualização da CLI em `src/databridge/cli.py`.
+  - Suíte expandida para 22 testes automatizados (`tests/test_transformer.py`, `tests/test_validator.py`, `tests/test_pipeline.py` e `tests/test_cli.py`).
 - **Critérios de aceite:**
-  - Testes unitários validando cada regra de negócio (válidos, inválidos, duplicados e casos de borda).
+  - Testes unitários validando cada regra de negócio (válidos, inválidos, duplicados e casos de borda). ✅
+  - Execução ponta a ponta emitindo logs estruturados e métricas consistentes (`processados = válidos + erros + duplicidades`). ✅
 
 ---
 

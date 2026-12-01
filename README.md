@@ -108,9 +108,9 @@ Este projeto está sendo construído de forma incremental, orientada a testes e 
   Estrutura inicial do repositório, documentação em storytelling, `.gitignore` e planejamento das Sprints.
 - **Sprint 1 — Estrutura, Extração & Enriquecimento (ETL Parte 1)** *(Concluída)*
   Estrutura Python (`src/databridge`), gerador de datasets 100% fictícios, extração resiliente de CSV com Pandas, integração com a API pública de municípios do IBGE (com cache e fallback) e 15 testes automatizados com `pytest`.
-- **Sprint 2 — Tratamento, Validação & Qualidade (ETL Parte 2)** *(Próxima)*
-  Padronização de campos, remoção de duplicidades, regras de validação, classificação de erros e logs estruturados.
-- **Sprint 3 — Banco de Dados PostgreSQL & API REST (FastAPI)**
+- **Sprint 2 — Tratamento, Validação & Qualidade (ETL Parte 2)** *(Concluída)*
+  Padronização de textos, datas e valores (`transformer.py`), detecção de duplicidades, regras de validação com relatório por campo (`validator.py`), logs estruturados em JSON (`logging_config.py`), orquestrador ETL (`pipeline.py`) e 22 testes automatizados com `pytest`.
+- **Sprint 3 — Banco de Dados PostgreSQL & API REST (FastAPI)** *(Próxima)*
   Persistência relacional, histórico de execuções, queries SQL de indicadores e endpoints REST documentados.
 - **Sprint 4 — Inteligência Artificial Aplicada à Qualidade**
   Integração com serviço de IA para diagnóstico de erros, explicações e geração de relatórios de qualidade.
@@ -121,7 +121,7 @@ Este projeto está sendo construído de forma incremental, orientada a testes e 
 
 ---
 
-## ▶️ Como Executar Localmente (Sprint 1)
+## ▶️ Como Executar Localmente (Sprints 1 e 2)
 
 ```powershell
 # 1. Criar e ativar ambiente virtual
@@ -134,7 +134,7 @@ pip install -r requirements.txt
 # 3. Executar os testes automatizados
 pytest
 
-# 4. Rodar o fluxo da Sprint 1 (extração de CSV fictício + integração IBGE)
+# 4. Rodar o pipeline ETL completo (extração + IBGE + tratamento + validação)
 $env:PYTHONPATH="src"
 python -m databridge.cli --registros 30
 ```

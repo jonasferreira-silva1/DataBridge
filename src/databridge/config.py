@@ -31,6 +31,15 @@ REQUIRED_CSV_COLUMNS: tuple[str, ...] = (
 SUPPORTED_ENCODINGS: tuple[str, ...] = ("utf-8-sig", "utf-8", "latin-1")
 SUPPORTED_SEPARATORS: tuple[str, ...] = (",", ";")
 
+# Formatos de data aceitos na entrada e domínio de status válidos para atendimentos.
+ACCEPTED_DATE_FORMATS: tuple[str, ...] = ("%Y-%m-%d", "%d/%m/%Y", "%d-%m-%Y")
+ALLOWED_STATUSES: frozenset[str] = frozenset(
+    {"CONCLUIDO", "FATURADO", "PENDENTE", "CANCELADO"}
+)
+
+# Caminho padrão para arquivos de log locais (ignorado no controle de versão).
+DEFAULT_LOG_PATH = BASE_DIR / "logs" / "databridge.log"
+
 # Catálogo mínimo de fallback para garantir resiliência caso a API do IBGE fique indisponível.
 DEFAULT_MUNICIPALITY_FALLBACK: dict[str, tuple[str, str]] = {
     "2611606": ("Recife", "PE"),
