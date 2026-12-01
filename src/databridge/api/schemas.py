@@ -117,3 +117,25 @@ class IndicatorsDashboardSchema(BaseModel):
     kpis_globais: OverallKpisSchema
     principais_erros: list[TopErrorRuleSchema]
     resumo_clinicas: list[ClinicSummarySchema]
+
+
+class ErrorPatternSchema(BaseModel):
+    """Padrão agregado de falhas detectado em uma importação."""
+
+    codigo_regra: str
+    campo: str
+    total_ocorrencias: int
+    exemplos_valores: list[str]
+
+
+class QualityAIReportSchema(BaseModel):
+    """Relatório explicativo e recomendações gerados pelo Assistente de IA."""
+
+    importacao_id: int
+    source: str
+    model_used: str
+    executive_summary: str
+    root_causes: list[str]
+    recommended_actions: list[str]
+    error_patterns: list[ErrorPatternSchema]
+    markdown_report: str

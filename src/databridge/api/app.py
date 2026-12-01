@@ -15,6 +15,7 @@ from sqlalchemy import text
 from sqlalchemy.orm import Session
 
 from databridge import __version__
+from databridge.ai.error_analyst import AIErrorAnalystService
 from databridge.config import load_settings
 from databridge.db import analytics, repository
 from databridge.db.models import Importacao
@@ -29,6 +30,7 @@ from databridge.api.schemas import (
     ImportacaoResumoSchema,
     IndicatorsDashboardSchema,
     LogExecucaoSchema,
+    QualityAIReportSchema,
 )
 
 
@@ -46,10 +48,12 @@ def _get_import_or_404(session: Session, importacao_id: int) -> Importacao:
 def create_app(
     database_url: str | None = None,
     ibge_client: IBGEConsultationClient | None = None,
+    ai_analyst: AIErrorAnalystService | None = None,
 ) -> FastAPI:
     """Cria e configura a instância FastAPI com rotas de importação e indicadores."""
     settings = load_settings()
     active_db_url = database_url or settings.database_url
+    active_ai_analyst = ai_analyst or AIErrorAnalystService()
     engine = create_db_engine(active_db_url)
     session_factory = create_session_factory(engine)
     init_db(engine)
@@ -215,5 +219,38 @@ def create_app(
             principais_erros=analytics.fetch_top_error_rules(db),
             resumo_clinicas=analytics.fetch_clinic_summary(db),
         )
+
+    @app.post(
+        "/api/v1/importacoes/{importacao_id}/analise-ia",
+        response_model=QualityAIReportSchema,
+        tags=["Inteligência Artificial"],
+    )
+    def generate_ai_error_analysis(
+        importacao_id: int,
+        db: Session = Depends(get_db),
+    ) -> dict:
+        """Interpreta os erros de uma importação via IA e gera relatório explicativo."""
+        importacao = _get_import_or_404(db, importacao_id)
+        errors = repository.list_validation_errors(session=db, importacao_id=importacao_id)
+        report = active_ai_analyst.analyze_import(importacao=importacao, errors=errors)
+
+        return {
+            "importacao_id": report.importacao_id,
+            "source": report.source,
+            "model_used": report.model_used,
+            "executive_summary": report.executive_summary,
+            "root_causes": list(report.root_causes),
+            "recommended_actions": list(report.recommended_actions),
+            "error_patterns": [
+                {
+                    "codigo_regra": item.codigo_regra,
+                    "campo": item.campo,
+                    "total_ocorrencias": item.total_ocorrencias,
+                    "exemplos_valores": list(item.exemplos_valores),
+                }
+                for item in report.error_patterns
+            ],
+            "markdown_report": report.markdown_report,
+        }
 
     return app

@@ -97,6 +97,16 @@ def test_upload_and_query_endpoints_end_to_end(tmp_path) -> None:
     assert len(indicadores["principais_erros"]) == 4
     assert len(indicadores["resumo_clinicas"]) > 0
 
+    # Relatório inteligente do Assistente de IA (modo fallback local sem chave).
+    ai_resp = client.post(f"/api/v1/importacoes/{importacao_id}/analise-ia")
+    assert ai_resp.status_code == 200
+    ai_report = ai_resp.json()
+    assert ai_report["importacao_id"] == importacao_id
+    assert ai_report["source"] == "heuristic_fallback"
+    assert len(ai_report["error_patterns"]) == 4
+    assert len(ai_report["recommended_actions"]) >= 4
+    assert "Relatório de Qualidade de Dados" in ai_report["markdown_report"]
+
 
 def test_upload_rejects_non_csv_and_not_found_import(tmp_path) -> None:
     """Garante respostas HTTP 400 e 404 apropriadas para entradas inválidas."""
@@ -110,3 +120,6 @@ def test_upload_rejects_non_csv_and_not_found_import(tmp_path) -> None:
 
     missing_import = client.get("/api/v1/importacoes/9999")
     assert missing_import.status_code == 404
+
+    missing_ai = client.post("/api/v1/importacoes/9999/analise-ia")
+    assert missing_ai.status_code == 404

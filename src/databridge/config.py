@@ -59,6 +59,9 @@ class Settings:
     ibge_api_base_url: str
     http_timeout_seconds: float
     database_url: str
+    ai_api_key: str
+    ai_api_base_url: str
+    ai_model: str
 
 
 def load_settings() -> Settings:
@@ -71,6 +74,11 @@ def load_settings() -> Settings:
     database_url = (
         os.getenv("DATABASE_URL", DEFAULT_SQLITE_URL).strip() or DEFAULT_SQLITE_URL
     )
+    ai_api_key = os.getenv("AI_API_KEY", "").strip()
+    ai_api_base_url = os.getenv(
+        "AI_API_BASE_URL", "https://api.openai.com/v1"
+    ).rstrip("/")
+    ai_model = os.getenv("AI_MODEL", "gpt-4o-mini").strip() or "gpt-4o-mini"
 
     try:
         timeout = float(timeout_raw)
@@ -81,4 +89,7 @@ def load_settings() -> Settings:
         ibge_api_base_url=base_url,
         http_timeout_seconds=timeout,
         database_url=database_url,
+        ai_api_key=ai_api_key,
+        ai_api_base_url=ai_api_base_url,
+        ai_model=ai_model,
     )

@@ -112,16 +112,16 @@ Este projeto está sendo construído de forma incremental, orientada a testes e 
   Padronização de textos, datas e valores (`transformer.py`), detecção de duplicidades, regras de validação com relatório por campo (`validator.py`), logs estruturados em JSON (`logging_config.py`), orquestrador ETL (`pipeline.py`) e 22 testes automatizados com `pytest`.
 - **Sprint 3 — Banco de Dados PostgreSQL & API REST (FastAPI)** *(Concluída)*
   Containerização do PostgreSQL (`docker-compose.yml`), modelagem relacional SQLAlchemy 2.0 (`importacoes`, `atendimentos_tratados`, `erros_validacao`, `logs_execucao`), consultas SQL analíticas, API REST FastAPI (`upload`, histórico, registros, erros, logs e indicadores) e 26 testes automatizados passando.
-- **Sprint 4 — Inteligência Artificial Aplicada à Qualidade** *(Próxima)*
-  Integração com serviço de IA para diagnóstico de erros, explicações e geração de relatórios de qualidade.
-- **Sprint 5 — Dashboard Visual, Automação CI/CD & Entrega Final**
+- **Sprint 4 — Inteligência Artificial Aplicada à Qualidade** *(Concluída)*
+  Assistente de IA desacoplado (`error_analyst.py`) com integração compatível com Chat Completions + fallback heurístico determinístico, endpoint `POST /api/v1/importacoes/{id}/analise-ia`, geração de relatório em Markdown e 30 testes automatizados passando.
+- **Sprint 5 — Dashboard Visual, Automação CI/CD & Entrega Final** *(Próxima)*
   Interface em React/Next.js, suíte de testes automatizados, GitHub Actions e documentação final de arquitetura.
 
 > 📌 **Compromisso de transparência técnica:** cada tecnologia e funcionalidade só será considerada concluída no projeto após sua implementação real e validação via testes automatizados.
 
 ---
 
-## ▶️ Como Executar Localmente (Sprints 1, 2 e 3)
+## ▶️ Como Executar Localmente (Sprints 1 a 4)
 
 ```powershell
 # 1. Criar e ativar ambiente virtual

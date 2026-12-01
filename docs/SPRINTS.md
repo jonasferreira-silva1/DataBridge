@@ -44,7 +44,7 @@ Este documento registra a evolução incremental do projeto **DataBridge**, gara
 
 ---
 
-## Sprint 3 — PostgreSQL, SQL Analítico & API REST (FastAPI) *(Concluída)*
+## Sprint 3 — PostgreSQL, SQL Analítico & API REST (FastAPI) *(Concluída — `a093135`)*
 - **Objetivo:** Persistir execuções, registros tratados e erros no PostgreSQL e expor os recursos via FastAPI.
 - **Entregáveis:**
   - `docker-compose.yml` com PostgreSQL 16 + `.env.example` configurado para `psycopg` v3 (e fallback automático para SQLite local em dev).
@@ -57,13 +57,14 @@ Este documento registra a evolução incremental do projeto **DataBridge**, gara
 
 ---
 
-## Sprint 4 — Assistente de IA & Relatórios Explicativos
+## Sprint 4 — Assistente de IA & Relatórios Explicativos *(Concluída)*
 - **Objetivo:** Integrar serviço de IA para analisar erros agregados de uma importação, explicar causas prováveis e sugerir correções práticas em linguagem natural.
 - **Entregáveis:**
-  - Camada de serviço de IA desacoplada (com tratamento seguro de chave via `.env` e modo fallback/mock para testes automatizados).
-  - Endpoint de análise/relatório inteligente por importação.
+  - Serviço desacoplado `AIErrorAnalystService` em `src/databridge/ai/error_analyst.py` compatível com API OpenAI Chat Completions (via `AI_API_KEY` / `AI_API_BASE_URL` / `AI_MODEL`) e fallback heurístico determinístico local.
+  - Endpoint `POST /api/v1/importacoes/{importacao_id}/analise-ia` na FastAPI retornando resumo executivo, causas prováveis, ações recomendadas, padrões agregados e relatório em Markdown.
+  - Suíte expandida para 30 testes automatizados (`tests/test_ai_analyst.py` e `tests/test_api.py`).
 - **Critérios de aceite:**
-  - Testes automatizados cobrindo o contrato do serviço e geração de relatório sem exposição de credenciais.
+  - Testes automatizados cobrindo o contrato do serviço (LLM simulada, fallback resiliente e lote sem erros) e geração de relatório sem exposição de credenciais. ✅
 
 ---
 
