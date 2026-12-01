@@ -37,8 +37,9 @@ ALLOWED_STATUSES: frozenset[str] = frozenset(
     {"CONCLUIDO", "FATURADO", "PENDENTE", "CANCELADO"}
 )
 
-# Caminho padrão para arquivos de log locais (ignorado no controle de versão).
+# Caminho padrão para arquivos de log locais e fallback SQLite de desenvolvimento.
 DEFAULT_LOG_PATH = BASE_DIR / "logs" / "databridge.log"
+DEFAULT_SQLITE_URL = f"sqlite:///{(BASE_DIR / 'data' / 'databridge.db').as_posix()}"
 
 # Catálogo mínimo de fallback para garantir resiliência caso a API do IBGE fique indisponível.
 DEFAULT_MUNICIPALITY_FALLBACK: dict[str, tuple[str, str]] = {
@@ -57,6 +58,7 @@ class Settings:
 
     ibge_api_base_url: str
     http_timeout_seconds: float
+    database_url: str
 
 
 def load_settings() -> Settings:
@@ -66,6 +68,9 @@ def load_settings() -> Settings:
         "https://servicodados.ibge.gov.br/api/v1/localidades",
     ).rstrip("/")
     timeout_raw = os.getenv("HTTP_TIMEOUT_SECONDS", "10.0")
+    database_url = (
+        os.getenv("DATABASE_URL", DEFAULT_SQLITE_URL).strip() or DEFAULT_SQLITE_URL
+    )
 
     try:
         timeout = float(timeout_raw)
@@ -75,4 +80,5 @@ def load_settings() -> Settings:
     return Settings(
         ibge_api_base_url=base_url,
         http_timeout_seconds=timeout,
+        database_url=database_url,
     )

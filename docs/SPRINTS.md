@@ -30,7 +30,7 @@ Este documento registra a evolução incremental do projeto **DataBridge**, gara
 
 ---
 
-## Sprint 2 — Tratamento, Validação & Qualidade de Dados (ETL - Parte 2) *(Concluída)*
+## Sprint 2 — Tratamento, Validação & Qualidade de Dados (ETL - Parte 2) *(Concluída — `7c6ea44`)*
 - **Objetivo:** Implementar o núcleo de saneamento e auditoria de qualidade de dados.
 - **Entregáveis:**
   - Padronização de textos, datas (`YYYY-MM-DD`), códigos, valores monetários e formatos em `src/databridge/etl/transformer.py`.
@@ -44,14 +44,16 @@ Este documento registra a evolução incremental do projeto **DataBridge**, gara
 
 ---
 
-## Sprint 3 — PostgreSQL, SQL Analítico & API REST (FastAPI)
+## Sprint 3 — PostgreSQL, SQL Analítico & API REST (FastAPI) *(Concluída)*
 - **Objetivo:** Persistir execuções, registros tratados e erros no PostgreSQL e expor os recursos via FastAPI.
 - **Entregáveis:**
-  - Modelagem relacional (`importacoes`, `atendimentos_tratados`, `erros_validacao`, `logs_execucao`) e `docker-compose.yml` com PostgreSQL.
-  - Consultas SQL para KPIs de qualidade.
-  - Endpoints FastAPI: upload de CSV, listagem de importações, consulta de registros, consulta de erros e métricas.
+  - `docker-compose.yml` com PostgreSQL 16 + `.env.example` configurado para `psycopg` v3 (e fallback automático para SQLite local em dev).
+  - Modelagem relacional SQLAlchemy 2.0 (`importacoes`, `atendimentos_tratados`, `erros_validacao`, `logs_execucao`) em `src/databridge/db/models.py` e repositório em `src/databridge/db/repository.py`.
+  - Consultas SQL analíticas para KPIs globais, ranking de erros e resumo por clínica em `src/databridge/db/analytics.py`.
+  - API REST FastAPI em `src/databridge/api/` (`upload`, histórico, detalhes, atendimentos filtrados, erros, logs e indicadores SQL).
+  - Suíte expandida para 26 testes automatizados (`tests/test_database_and_analytics.py` e `tests/test_api.py`).
 - **Critérios de aceite:**
-  - Testes de integração da API e persistência passando.
+  - Testes de integração da API e persistência passando. ✅
 
 ---
 

@@ -4,13 +4,18 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "databridge"
-version = "0.1.0"
+version = "0.3.0"
 description = "Plataforma de integração, automação e qualidade de dados em saúde (dados 100% fictícios)."
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
     "pandas>=2.2.0",
     "httpx>=0.27.0",
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "sqlalchemy>=2.0.30",
+    "psycopg[binary]>=3.2.0",
+    "python-multipart>=0.0.9",
 ]
 
 [project.optional-dependencies]

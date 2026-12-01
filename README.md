@@ -110,9 +110,9 @@ Este projeto está sendo construído de forma incremental, orientada a testes e 
   Estrutura Python (`src/databridge`), gerador de datasets 100% fictícios, extração resiliente de CSV com Pandas, integração com a API pública de municípios do IBGE (com cache e fallback) e 15 testes automatizados com `pytest`.
 - **Sprint 2 — Tratamento, Validação & Qualidade (ETL Parte 2)** *(Concluída)*
   Padronização de textos, datas e valores (`transformer.py`), detecção de duplicidades, regras de validação com relatório por campo (`validator.py`), logs estruturados em JSON (`logging_config.py`), orquestrador ETL (`pipeline.py`) e 22 testes automatizados com `pytest`.
-- **Sprint 3 — Banco de Dados PostgreSQL & API REST (FastAPI)** *(Próxima)*
-  Persistência relacional, histórico de execuções, queries SQL de indicadores e endpoints REST documentados.
-- **Sprint 4 — Inteligência Artificial Aplicada à Qualidade**
+- **Sprint 3 — Banco de Dados PostgreSQL & API REST (FastAPI)** *(Concluída)*
+  Containerização do PostgreSQL (`docker-compose.yml`), modelagem relacional SQLAlchemy 2.0 (`importacoes`, `atendimentos_tratados`, `erros_validacao`, `logs_execucao`), consultas SQL analíticas, API REST FastAPI (`upload`, histórico, registros, erros, logs e indicadores) e 26 testes automatizados passando.
+- **Sprint 4 — Inteligência Artificial Aplicada à Qualidade** *(Próxima)*
   Integração com serviço de IA para diagnóstico de erros, explicações e geração de relatórios de qualidade.
 - **Sprint 5 — Dashboard Visual, Automação CI/CD & Entrega Final**
   Interface em React/Next.js, suíte de testes automatizados, GitHub Actions e documentação final de arquitetura.
@@ -121,7 +121,7 @@ Este projeto está sendo construído de forma incremental, orientada a testes e 
 
 ---
 
-## ▶️ Como Executar Localmente (Sprints 1 e 2)
+## ▶️ Como Executar Localmente (Sprints 1, 2 e 3)
 
 ```powershell
 # 1. Criar e ativar ambiente virtual
@@ -131,12 +131,18 @@ python -m venv .venv
 # 2. Instalar dependências
 pip install -r requirements.txt
 
-# 3. Executar os testes automatizados
+# 3. Subir o PostgreSQL via Docker (opcional: sem DATABASE_URL usa SQLite local)
+docker compose up -d postgres
+
+# 4. Executar os testes automatizados
 pytest
 
-# 4. Rodar o pipeline ETL completo (extração + IBGE + tratamento + validação)
+# 5. Rodar o pipeline ETL via CLI
 $env:PYTHONPATH="src"
 python -m databridge.cli --registros 30
+
+# 6. Iniciar a API REST FastAPI (documentação interativa em /docs)
+uvicorn databridge.api.main:app --reload
 ```
 
 ---

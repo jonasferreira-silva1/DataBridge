@@ -2,15 +2,16 @@
 
 Centraliza a execução sequencial das etapas das Sprints 1 e 2, gerando um
 identificador único (`run_id`), medindo o tempo de processamento e emitindo
-logs estruturados de cada fase para rastreabilidade.
+logs estruturados de cada fase para rastreabilidade em arquivo e banco de dados.
 """
 
 from __future__ import annotations
 
 import logging
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from time import perf_counter
+from typing import Any
 from uuid import uuid4
 
 from databridge.etl.extractor import ExtractionResult, extract_csv
@@ -22,12 +23,39 @@ from databridge.logging_config import create_pipeline_logger, log_stage_event
 
 @dataclass(frozen=True)
 class PipelineExecutionResult:
-    """Consolida resultados, métricas e metadados de uma execução do pipeline ETL."""
+    """Consolida resultados, métricas, logs de etapa e metadados de uma execução ETL."""
 
     run_id: str
     duration_ms: float
     extraction: ExtractionResult
     validation_report: ValidationReport
+    stage_logs: tuple[dict[str, Any], ...] = field(default_factory=tuple)
+
+
+def _record_stage(
+    logger: logging.Logger,
+    captured_logs: list[dict[str, Any]],
+    run_id: str,
+    stage: str,
+    message: str,
+    **details: Any,
+) -> None:
+    """Emite o log estruturado e guarda uma cópia em memória para persistência no banco."""
+    log_stage_event(
+        logger,
+        run_id=run_id,
+        stage=stage,
+        message=message,
+        **details,
+    )
+    captured_logs.append(
+        {
+            "etapa": stage,
+            "nivel": "INFO",
+            "mensagem": message,
+            "detalhes": details,
+        }
+    )
 
 
 def run_etl_pipeline(
@@ -46,10 +74,12 @@ def run_etl_pipeline(
     run_id = uuid4().hex[:12]
     active_logger = logger or create_pipeline_logger()
     active_ibge_client = ibge_client or IBGEConsultationClient()
+    captured_logs: list[dict[str, Any]] = []
     start_time = perf_counter()
 
-    log_stage_event(
+    _record_stage(
         active_logger,
+        captured_logs,
         run_id=run_id,
         stage="pipeline_start",
         message="Iniciando execução do pipeline ETL DataBridge.",
@@ -58,8 +88,9 @@ def run_etl_pipeline(
 
     # Etapa 1: Extração do CSV.
     extraction = extract_csv(csv_path)
-    log_stage_event(
+    _record_stage(
         active_logger,
+        captured_logs,
         run_id=run_id,
         stage="extract",
         message="Extração de CSV concluída.",
@@ -71,8 +102,9 @@ def run_etl_pipeline(
     # Etapa 2: Enriquecimento com API externa do IBGE.
     enriched_df = active_ibge_client.enrich_dataframe(extraction.dataframe)
     enriched_count = int((enriched_df["municipio_nome_oficial"] != "").sum())
-    log_stage_event(
+    _record_stage(
         active_logger,
+        captured_logs,
         run_id=run_id,
         stage="enrich_ibge",
         message="Enriquecimento geográfico concluído.",
@@ -81,8 +113,9 @@ def run_etl_pipeline(
 
     # Etapa 3: Padronização e limpeza de dados.
     transformed_df = transform_dataframe(enriched_df)
-    log_stage_event(
+    _record_stage(
         active_logger,
+        captured_logs,
         run_id=run_id,
         stage="transform",
         message="Padronização de campos concluída.",
@@ -94,8 +127,9 @@ def run_etl_pipeline(
     duration_ms = round((perf_counter() - start_time) * 1000, 2)
 
     metrics = validation_report.metrics
-    log_stage_event(
+    _record_stage(
         active_logger,
+        captured_logs,
         run_id=run_id,
         stage="validate",
         message="Validação e cálculo de indicadores concluídos.",
@@ -112,4 +146,5 @@ def run_etl_pipeline(
         duration_ms=duration_ms,
         extraction=extraction,
         validation_report=validation_report,
+        stage_logs=tuple(captured_logs),
     )

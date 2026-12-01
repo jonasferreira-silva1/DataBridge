@@ -38,6 +38,7 @@ env/
 
 # Logs & local data artifacts
 *.log
+*.db
 logs/
 data/raw/*.csv
 data/processed/*.csv
