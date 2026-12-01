@@ -104,11 +104,11 @@ O fluxo da plataforma simula a jornada completa de entrada, saneamento, persist�
 
 Este projeto está sendo construído de forma incremental, orientada a testes e com commits documentados a cada entrega:
 
-- **Sprint 0 — Fundação, Narrativa & Arquitetura** *(Atual)*
+- **Sprint 0 — Fundação, Narrativa & Arquitetura** *(Concluída)*
   Estrutura inicial do repositório, documentação em storytelling, `.gitignore` e planejamento das Sprints.
-- **Sprint 1 — Estrutura, Extração & Enriquecimento (ETL Parte 1)**
-  Setup Python/PostgreSQL/Docker, geração de datasets fictícios, leitura de CSV e integração com API externa de municípios.
-- **Sprint 2 — Tratamento, Validação & Qualidade (ETL Parte 2)**
+- **Sprint 1 — Estrutura, Extração & Enriquecimento (ETL Parte 1)** *(Concluída)*
+  Estrutura Python (`src/databridge`), gerador de datasets 100% fictícios, extração resiliente de CSV com Pandas, integração com a API pública de municípios do IBGE (com cache e fallback) e 15 testes automatizados com `pytest`.
+- **Sprint 2 — Tratamento, Validação & Qualidade (ETL Parte 2)** *(Próxima)*
   Padronização de campos, remoção de duplicidades, regras de validação, classificação de erros e logs estruturados.
 - **Sprint 3 — Banco de Dados PostgreSQL & API REST (FastAPI)**
   Persistência relacional, histórico de execuções, queries SQL de indicadores e endpoints REST documentados.
@@ -118,6 +118,26 @@ Este projeto está sendo construído de forma incremental, orientada a testes e 
   Interface em React/Next.js, suíte de testes automatizados, GitHub Actions e documentação final de arquitetura.
 
 > 📌 **Compromisso de transparência técnica:** cada tecnologia e funcionalidade só será considerada concluída no projeto após sua implementação real e validação via testes automatizados.
+
+---
+
+## ▶️ Como Executar Localmente (Sprint 1)
+
+```powershell
+# 1. Criar e ativar ambiente virtual
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+
+# 2. Instalar dependências
+pip install -r requirements.txt
+
+# 3. Executar os testes automatizados
+pytest
+
+# 4. Rodar o fluxo da Sprint 1 (extração de CSV fictício + integração IBGE)
+$env:PYTHONPATH="src"
+python -m databridge.cli --registros 30
+```
 
 ---
 

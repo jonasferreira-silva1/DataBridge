@@ -4,7 +4,7 @@ Este documento registra a evolução incremental do projeto **DataBridge**, gara
 
 ---
 
-## Sprint 0 — Fundação, Narrativa & Planejamento *(Em andamento)*
+## Sprint 0 — Fundação, Narrativa & Planejamento *(Concluída — `819931b`)*
 - **Objetivo:** Estabelecer o propósito do projeto, documentar a arquitetura conceitual e preparar o repositório Git/GitHub com padrões profissionais.
 - **Entregáveis:**
   - `README.md` em formato de storytelling conectando o problema real ao contexto de P&D em saúde.
@@ -14,12 +14,19 @@ Este documento registra a evolução incremental do projeto **DataBridge**, gara
 
 ---
 
-## Sprint 1 — Estrutura Base, Dados Fictícios & Extração (ETL - Parte 1)
-- **Objetivo:** Montar a estrutura de pastas do backend Python, configurar ambiente isolado, criar gerador de CSV fictício realista (com erros propositais controlados) e integrar a API externa de municípios (ex.: IBGE).
+## Sprint 1 — Estrutura Base, Dados Fictícios & Extração (ETL - Parte 1) *(Concluída)*
+- **Objetivo:** Montar a estrutura de pastas do backend Python, configurar ambiente isolado, criar gerador de CSV fictício realista (com erros propositais controlados) e integrar a API externa de municípios (IBGE).
+- **Entregáveis:**
+  - Configuração Python (`pyproject.toml`, `requirements.txt`, `.env.example`) e módulo central `src/databridge/config.py`.
+  - Gerador determinístico de dados 100% fictícios em `src/databridge/generators/sample_data.py` e amostra em `data/samples/atendimentos_ficticios.csv`.
+  - Extrator de CSV com Pandas em `src/databridge/etl/extractor.py` (suporte a `utf-8-sig`/`utf-8`/`latin-1` e delimitadores `,`/`;`, validação de arquivo e colunas obrigatórias).
+  - Cliente HTTP resiliente para API do IBGE em `src/databridge/integrations/ibge_client.py` (cache em memória, tratamento de timeout/erro HTTP e fallback local).
+  - CLI demonstrativa em `src/databridge/cli.py`.
+  - Suíte de 15 testes unitários em `tests/` passando com `pytest`.
 - **Critérios de aceite:**
-  - Leitura de CSV via Pandas funcionando e tipada.
-  - Consumo da API externa com tratamento de timeout/falhas e cache/fallback.
-  - Testes unitários cobrindo extração e integração.
+  - Leitura de CSV via Pandas funcionando e tipada. ✅
+  - Consumo da API externa com tratamento de timeout/falhas e cache/fallback. ✅
+  - Testes unitários cobrindo extração, geração sintética, CLI e integração IBGE. ✅
 
 ---
 

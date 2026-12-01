@@ -1,0 +1,31 @@
+id_atendimento,codigo_clinica,nome_clinica,codigo_procedimento,nome_procedimento,data_atendimento,codigo_municipio_ibge,valor_procedimento,status_atendimento
+ATD-0001,CLN-001,Clínica Vida Plena Sul,PROC-101,Consulta Clínica Geral,2026-04-05,2611606,180.00,FATURADO
+ATD-0002,CLN-002,Centro Médico Horizonte,PROC-204,Exame Hemograma Completo,2026-01-18,3550308,65.50,PENDENTE
+ATD-0003,CLN-001,Clínica Vida Plena Sul,PROC-518,Retorno Ambulatorial,2026-01-12,2611606,95.00,PENDENTE
+ATD-0004,CLN-004,Policlínica Esperança Norte,PROC-101,Consulta Clínica Geral,2026-01-04,3106200,180.00,CONCLUIDO
+ATD-0005,CLN-002,  centro médico horizonte  ,PROC-204,Exame Hemograma Completo,2026-03-06,3550308,65.50, pendente 
+ATD-0006,CLN-001,Clínica Vida Plena Sul,PROC-518,Retorno Ambulatorial,2026-01-26,2611606,95.00,PENDENTE
+ATD-0006,CLN-001,Clínica Vida Plena Sul,PROC-518,Retorno Ambulatorial,2026-01-26,2611606,95.00,PENDENTE
+ATD-0008,CLN-005,Núcleo Diagnóstico Atlântico,PROC-412,Ultrassonografia Abdominal,2026-01-29,2927408,260.00,FATURADO
+ATD-0009,CLN-005,Núcleo Diagnóstico Atlântico,PROC-309,Eletrocardiograma,2026-04-14,2927408,140.00,CONCLUIDO
+ATD-0010,CLN-002,Centro Médico Horizonte,PROC-412,Ultrassonografia Abdominal,13/02/2026,3550308,260.00,FATURADO
+ATD-0011,CLN-002,Centro Médico Horizonte,PROC-204,Exame Hemograma Completo,2026-04-08,3550308,65.50,FATURADO
+ATD-0012,CLN-001,Clínica Vida Plena Sul,PROC-101,Consulta Clínica Geral,2026-02-18,2611606,180.00,CONCLUIDO
+ATD-0013,CLN-003,Instituto Saúde Integrada,PROC-309,Eletrocardiograma,2026-03-19,3304557,140.00,FATURADO
+ATD-0013,CLN-003,Instituto Saúde Integrada,PROC-309,Eletrocardiograma,2026-03-19,3304557,140.00,FATURADO
+ATD-0015,,Clínica Vida Plena Sul,PROC-412,Ultrassonografia Abdominal,2026-03-10,2611606,260.00,CONCLUIDO
+ATD-0016,CLN-004,Policlínica Esperança Norte,PROC-101,Consulta Clínica Geral,2026-03-12,3106200,180.00,FATURADO
+ATD-0017,CLN-005,Núcleo Diagnóstico Atlântico,PROC-309,Eletrocardiograma,2026-03-15,2927408,140.00,CONCLUIDO
+ATD-0018,CLN-001,Clínica Vida Plena Sul,PROC-101,Consulta Clínica Geral,2026-03-26,2611606,180.00,CONCLUIDO
+ATD-0019,CLN-003,Instituto Saúde Integrada,PROC-101,Consulta Clínica Geral,2026-04-20,3304557,180.00,CONCLUIDO
+ATD-0020,CLN-001,Clínica Vida Plena Sul,PROC-412,Ultrassonografia Abdominal,2026-02-05,9999999,260.00,FATURADO
+ATD-0020,CLN-001,Clínica Vida Plena Sul,PROC-412,Ultrassonografia Abdominal,2026-02-05,9999999,260.00,FATURADO
+ATD-0022,CLN-003,Instituto Saúde Integrada,PROC-204,Exame Hemograma Completo,2026-02-17,3304557,65.50,FATURADO
+ATD-0023,CLN-002,Centro Médico Horizonte,PROC-309,Eletrocardiograma,2026-03-31,3550308,140.00,PENDENTE
+ATD-0024,CLN-001,Clínica Vida Plena Sul,PROC-518,Retorno Ambulatorial,2026-03-23,2611606,95.00,CONCLUIDO
+ATD-0025,CLN-005,Núcleo Diagnóstico Atlântico,PROC-204,Exame Hemograma Completo,2026-01-21,2927408,-50.00,FATURADO
+ATD-0026,CLN-004,Policlínica Esperança Norte,PROC-309,Eletrocardiograma,2026-04-29,3106200,140.00,PENDENTE
+ATD-0027,CLN-005,Núcleo Diagnóstico Atlântico,PROC-204,Exame Hemograma Completo,2026-03-29,2927408,65.50,FATURADO
+ATD-0027,CLN-005,Núcleo Diagnóstico Atlântico,PROC-204,Exame Hemograma Completo,2026-03-29,2927408,65.50,FATURADO
+ATD-0029,CLN-001,Clínica Vida Plena Sul,PROC-204,Exame Hemograma Completo,2026-04-16,2611606,65.50,CONCLUIDO
+ATD-0030,CLN-003,Instituto Saúde Integrada,PROC-412,Ultrassonografia Abdominal,2026-99-45,3304557,260.00,CONCLUIDO
