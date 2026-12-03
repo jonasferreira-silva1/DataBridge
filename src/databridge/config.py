@@ -62,6 +62,7 @@ class Settings:
     ai_api_key: str
     ai_api_base_url: str
     ai_model: str
+    cors_origins: tuple[str, ...]
 
 
 def load_settings() -> Settings:
@@ -79,6 +80,12 @@ def load_settings() -> Settings:
         "AI_API_BASE_URL", "https://api.openai.com/v1"
     ).rstrip("/")
     ai_model = os.getenv("AI_MODEL", "gpt-4o-mini").strip() or "gpt-4o-mini"
+    cors_raw = os.getenv(
+        "CORS_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000"
+    )
+    cors_origins = tuple(
+        origin.strip() for origin in cors_raw.split(",") if origin.strip()
+    )
 
     try:
         timeout = float(timeout_raw)
@@ -92,4 +99,5 @@ def load_settings() -> Settings:
         ai_api_key=ai_api_key,
         ai_api_base_url=ai_api_base_url,
         ai_model=ai_model,
+        cors_origins=cors_origins,
     )

@@ -57,7 +57,7 @@ Este documento registra a evolução incremental do projeto **DataBridge**, gara
 
 ---
 
-## Sprint 4 — Assistente de IA & Relatórios Explicativos *(Concluída)*
+## Sprint 4 — Assistente de IA & Relatórios Explicativos *(Concluída — `27826fd`)*
 - **Objetivo:** Integrar serviço de IA para analisar erros agregados de uma importação, explicar causas prováveis e sugerir correções práticas em linguagem natural.
 - **Entregáveis:**
   - Serviço desacoplado `AIErrorAnalystService` em `src/databridge/ai/error_analyst.py` compatível com API OpenAI Chat Completions (via `AI_API_KEY` / `AI_API_BASE_URL` / `AI_MODEL`) e fallback heurístico determinístico local.
@@ -68,9 +68,13 @@ Este documento registra a evolução incremental do projeto **DataBridge**, gara
 
 ---
 
-## Sprint 5 — Dashboard Visual, CI/CD & Documentação Final
+## Sprint 5 — Dashboard Visual, CI/CD & Documentação Final *(Concluída)*
 - **Objetivo:** Construir o painel visual em React/Next.js, automatizar testes no GitHub Actions e finalizar a documentação técnica de portfólio.
 - **Entregáveis:**
-  - Dashboard com KPIs (processados, válidos, erros, duplicidades), upload de CSV, histórico, visualização de erros e painel do Assistente de IA.
-  - Workflow `.github/workflows/ci.yml` rodando lint e testes.
-  - Dockerização completa e guia de execução rápida.
+  - Painel React/Next.js + TypeScript em `frontend/` com KPIs (processados, válidos, erros, duplicidades), upload de CSV, simulação de lote em 1 clique, histórico de importações, abas de auditoria (erros, atendimentos, logs, Assistente de IA) e rankings SQL.
+  - CORS e endpoint `POST /api/v1/importacoes/simular` adicionados à API FastAPI (`src/databridge/api/app.py`).
+  - Containerização completa com `Dockerfile.backend`, `frontend/Dockerfile` e `docker-compose.yml` (`postgres` + `backend` + `frontend`).
+  - Pipeline CI/CD atualizado em `.github/workflows/CICD.yml` validando backend Python (`pytest`) e frontend Next.js (`tsc --noEmit` + `next build`).
+- **Critérios de aceite:**
+  - Suíte backend `pytest` passando integralmente (31/31 testes). ✅
+  - Build e validação TypeScript do frontend (`npm run lint` e `npm run build`) concluídos sem erros. ✅

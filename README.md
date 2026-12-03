@@ -114,35 +114,43 @@ Este projeto está sendo construído de forma incremental, orientada a testes e 
   Containerização do PostgreSQL (`docker-compose.yml`), modelagem relacional SQLAlchemy 2.0 (`importacoes`, `atendimentos_tratados`, `erros_validacao`, `logs_execucao`), consultas SQL analíticas, API REST FastAPI (`upload`, histórico, registros, erros, logs e indicadores) e 26 testes automatizados passando.
 - **Sprint 4 — Inteligência Artificial Aplicada à Qualidade** *(Concluída)*
   Assistente de IA desacoplado (`error_analyst.py`) com integração compatível com Chat Completions + fallback heurístico determinístico, endpoint `POST /api/v1/importacoes/{id}/analise-ia`, geração de relatório em Markdown e 30 testes automatizados passando.
-- **Sprint 5 — Dashboard Visual, Automação CI/CD & Entrega Final** *(Próxima)*
-  Interface em React/Next.js, suíte de testes automatizados, GitHub Actions e documentação final de arquitetura.
+- **Sprint 5 — Dashboard Visual, Automação CI/CD & Entrega Final** *(Concluída)*
+  Painel interativo em React/Next.js (`frontend/`) conectado à FastAPI (CORS + simulação em 1 clique + upload CSV + histórico + abas de auditoria e Assistente de IA), `Dockerfile.backend`, `frontend/Dockerfile`, `docker-compose.yml` completo, CI/CD backend+frontend no GitHub Actions e suíte de testes validada.
 
-> 📌 **Compromisso de transparência técnica:** cada tecnologia e funcionalidade só será considerada concluída no projeto após sua implementação real e validação via testes automatizados.
+> 📌 **Compromisso de transparência técnica:** cada tecnologia e funcionalidade do projeto foi efetivamente implementada e validada por testes automatizados e build real.
 
 ---
 
-## ▶️ Como Executar Localmente (Sprints 1 a 4)
+## ▶️ Como Executar Localmente (Projeto Completo)
+
+### Opção 1 — Tudo via Docker Compose (PostgreSQL + FastAPI + Next.js)
 
 ```powershell
-# 1. Criar e ativar ambiente virtual
+docker compose up --build
+```
+- **Dashboard Next.js:** `http://localhost:3000`
+- **API FastAPI (Swagger):** `http://localhost:8000/docs`
+- **PostgreSQL:** `localhost:5432`
+
+### Opção 2 — Execução Local (Desenvolvimento)
+
+```powershell
+# 1. Backend Python
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-
-# 2. Instalar dependências
 pip install -r requirements.txt
 
-# 3. Subir o PostgreSQL via Docker (opcional: sem DATABASE_URL usa SQLite local)
-docker compose up -d postgres
-
-# 4. Executar os testes automatizados
+# 2. Executar testes automatizados do backend
 pytest
 
-# 5. Rodar o pipeline ETL via CLI
+# 3. Iniciar API FastAPI
 $env:PYTHONPATH="src"
-python -m databridge.cli --registros 30
-
-# 6. Iniciar a API REST FastAPI (documentação interativa em /docs)
 uvicorn databridge.api.main:app --reload
+
+# 4. Em outro terminal, iniciar o Dashboard Next.js
+cd frontend
+npm install
+npm run dev
 ```
 
 ---

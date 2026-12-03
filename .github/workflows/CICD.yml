@@ -1,4 +1,3 @@
-
 name: DataBridge - CI
 
 on:
@@ -18,7 +17,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  test:
+  test-backend:
     name: Testes e validação Python
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -51,3 +50,32 @@ jobs:
 
       - name: Executar testes automatizados
         run: python -m pytest
+
+  build-frontend:
+    name: Typecheck e build Next.js
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    defaults:
+      run:
+        working-directory: frontend
+
+    steps:
+      - name: Baixar código do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Validar tipos TypeScript
+        run: npm run lint
+
+      - name: Gerar build de produção Next.js
+        run: npm run build

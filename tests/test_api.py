@@ -123,3 +123,18 @@ def test_upload_rejects_non_csv_and_not_found_import(tmp_path) -> None:
 
     missing_ai = client.post("/api/v1/importacoes/9999/analise-ia")
     assert missing_ai.status_code == 404
+
+
+def test_simulate_import_and_cors_headers(tmp_path) -> None:
+    """Valida simulação de lote fictício em 1 clique e cabeçalho CORS para o frontend."""
+    client = _build_test_client(tmp_path)
+
+    sim_resp = client.post(
+        "/api/v1/importacoes/simular?total_records=30&seed=42",
+        headers={"Origin": "http://localhost:3000"},
+    )
+    assert sim_resp.status_code == 201
+    assert sim_resp.headers.get("access-control-allow-origin") == "http://localhost:3000"
+    payload = sim_resp.json()
+    assert payload["total_processados"] == 30
+    assert payload["total_validos"] == 22

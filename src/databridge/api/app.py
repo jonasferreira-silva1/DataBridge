@@ -11,6 +11,7 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile
 
 from fastapi import Depends, FastAPI, File, HTTPException, Query, UploadFile, status
+from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
@@ -22,6 +23,7 @@ from databridge.db.models import Importacao
 from databridge.db.session import create_db_engine, create_session_factory, init_db
 from databridge.etl.extractor import ExtractionError
 from databridge.etl.pipeline import run_etl_pipeline
+from databridge.generators.sample_data import save_sample_csv
 from databridge.integrations.ibge_client import IBGEConsultationClient
 from databridge.api.schemas import (
     AtendimentoTratadoSchema,
@@ -66,6 +68,38 @@ def create_app(
             "fictícios em saúde (PoC P&D)."
         ),
     )
+
+    # Libera acesso do painel React/Next.js configurado em CORS_ORIGINS.
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=list(settings.cors_origins),
+        allow_credentials=True,
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
+
+    def _run_and_persist_csv(
+        db: Session,
+        csv_path: Path,
+        display_filename: str,
+    ) -> Importacao:
+        """Executa o pipeline ETL no arquivo informado e salva tudo atomicamente."""
+        try:
+            etl_result = run_etl_pipeline(
+                csv_path=csv_path,
+                ibge_client=ibge_client,
+            )
+        except ExtractionError as exc:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail=str(exc),
+            ) from exc
+
+        return repository.save_pipeline_execution(
+            session=db,
+            filename=display_filename,
+            result=etl_result,
+        )
 
     def get_db() -> Generator[Session, None, None]:
         """Fornece uma sessão de banco por requisição garantindo o fechamento."""
@@ -113,24 +147,41 @@ def create_app(
                 temp_file.write(content)
                 temp_path = Path(temp_file.name)
 
-            etl_result = run_etl_pipeline(
+            return _run_and_persist_csv(
+                db=db,
                 csv_path=temp_path,
-                ibge_client=ibge_client,
+                display_filename=filename,
             )
-        except ExtractionError as exc:
-            raise HTTPException(
-                status_code=status.HTTP_400_BAD_REQUEST,
-                detail=str(exc),
-            ) from exc
         finally:
             if temp_path is not None and temp_path.exists():
                 temp_path.unlink(missing_ok=True)
 
-        return repository.save_pipeline_execution(
-            session=db,
-            filename=filename,
-            result=etl_result,
-        )
+    @app.post(
+        "/api/v1/importacoes/simular",
+        response_model=ImportacaoResumoSchema,
+        status_code=status.HTTP_201_CREATED,
+        tags=["Importações"],
+    )
+    def simulate_import(
+        total_records: int = Query(default=30, ge=5, le=200),
+        seed: int = Query(default=42, ge=1, le=99999),
+        db: Session = Depends(get_db),
+    ) -> Importacao:
+        """Gera um lote CSV 100% fictício e executa o pipeline completo para demonstração."""
+        temp_path: Path | None = None
+        try:
+            with NamedTemporaryFile(delete=False, suffix=".csv") as temp_file:
+                temp_path = Path(temp_file.name)
+
+            save_sample_csv(temp_path, total_records=total_records, seed=seed)
+            return _run_and_persist_csv(
+                db=db,
+                csv_path=temp_path,
+                display_filename=f"simulacao_ficticia_{total_records}.csv",
+            )
+        finally:
+            if temp_path is not None and temp_path.exists():
+                temp_path.unlink(missing_ok=True)
 
     @app.get(
         "/api/v1/importacoes",
