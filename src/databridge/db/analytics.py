@@ -81,7 +81,7 @@ def fetch_clinic_summary(session: Session) -> list[dict[str, Any]]:
             codigo_clinica,
             nome_clinica,
             COUNT(id) AS total_atendimentos,
-            ROUND(COALESCE(SUM(valor_procedimento), 0), 2) AS valor_total
+            ROUND(CAST(COALESCE(SUM(valor_procedimento), 0) AS NUMERIC), 2) AS valor_total
         FROM atendimentos_tratados
         GROUP BY codigo_clinica, nome_clinica
         ORDER BY total_atendimentos DESC, codigo_clinica ASC
